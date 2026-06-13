@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PankhAgent Hub - AI Agent Simulator for NayePankh</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="description" content="PankhAgent Hub is an intelligent multi-agent workbench and simulator built to streamline NGO volunteer management, outreach campaigns, and donation calculations for NayePankh Foundation." />
+  </head>
+  <body>
+    <div class="app-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="app-sidebar">
+        <div class="sidebar-header">
+          <div class="logo-icon">🪶</div>
+          <div class="logo-text">
+            <h2>PankhAgent</h2>
+            <span>Hub & Simulator</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-view="playground">
+            <span class="icon">🚀</span> Agent Playground
+          </button>
+          <button class="nav-item" data-view="workflows">
+            <span class="icon">⛓️</span> Multi-Agent Workflows
+          </button>
+          <button class="nav-item" data-view="registry">
+            <span class="icon">📦</span> Agent Registry
+          </button>
+          <button class="nav-item" data-view="database">
+            <span class="icon">📂</span> Database & Logs
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="icon">⚙️</span> Settings & API Key
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-indicator-container">
+            <div class="status-dot online" id="engine-status-dot"></div>
+            <span id="engine-status-text">Simulation Mode</span>
+          </div>
+          <button id="reset-db-btn" class="btn-text-only">Reset Mock DB</button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="app-main">
+        
+        <!-- Header -->
+        <header class="app-header">
+          <div class="header-title-area">
+            <h1 id="view-title">Agent Playground</h1>
+            <p id="view-subtitle" class="text-secondary">Chat and execute tasks with individual AI agents using custom tools.</p>
+          </div>
+          <div class="header-actions">
+            <!-- NGO statistics quick-view widget -->
+            <div class="stat-badge">
+              <span class="label">Total Funds:</span>
+              <span class="val" id="quick-total-donations">₹133,700</span>
+            </div>
+            <div class="stat-badge">
+              <span class="label">Volunteers:</span>
+              <span class="val" id="quick-total-volunteers">5</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- View Content Container -->
+        <div class="view-content" id="active-view-container">
+          <!-- Dynamic Content Injected Here -->
+        </div>
+
+        <!-- Sliding Terminal / Agent Console Pane -->
+        <div class="console-pane collapsed" id="console-pane">
+          <div class="console-header" id="console-header-toggle">
+            <div class="console-title">
+              <span class="pulse-ring active-ring"></span>
+              <h4>Agent Execution Console</h4>
+              <span class="log-count-badge" id="log-count">0 logs</span>
+            </div>
+            <div class="console-controls">
+              <button id="clear-console-btn" class="console-btn" title="Clear Logs">🗑️</button>
+              <button id="toggle-console-btn" class="console-btn">▲ Expand</button>
+            </div>
+          </div>
+          <div class="console-logs" id="console-logs-container">
+            <div class="console-placeholder">Waiting for agent activity... Trigger an agent task to view live Thoughts, Tool Calls, and Observations.</div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+    <!-- Main JavaScript Modules -->
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
